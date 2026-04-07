@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArcticBreeze HVAC — Comfort Engineered for Every Season</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy-mid: #111827;
+    --navy-light: #1e2d45;
+    --amber: #f59e0b;
+    --amber-light: #fcd34d;
+    --amber-glow: rgba(245,158,11,0.12);
+    --ice: #bae6fd;
+    --ice-dim: rgba(186,230,253,0.08);
+    --white: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--amber);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--amber); color: var(--navy);
+    padding: 0.6rem 1.4rem; border-radius: 6px;
+    font-weight: 600; font-size: 0.875rem;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5% 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(186,230,253,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(245,158,11,0.06) 0%, transparent 50%),
+      linear-gradient(160deg, #0a0f1e 0%, #0d1b2e 50%, #0a0f1e 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 760px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--amber-glow);
+    border: 1px solid rgba(245,158,11,0.25);
+    color: var(--amber);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    padding: 0.4rem 0.85rem; border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s ease both;
+  }
+  .eyebrow::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--amber); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(4.5rem, 11vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  h1 .accent { color: var(--amber); }
+
+  .hero-sub {
+    font-size: 1.125rem; color: var(--muted); font-weight: 300;
+    max-width: 520px; margin: 2rem 0 3rem;
+    line-height: 1.75;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--amber); color: var(--navy);
+    padding: 0.9rem 2rem; border-radius: 8px;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: all 0.2s; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+  .btn-primary svg { width: 16px; height: 16px; }
+
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    padding: 0.9rem 2rem; border-radius: 8px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; letter-spacing: 0.02em;
+    border: 1px solid var(--border);
+    transition: all 0.2s; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 5rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.8rem; letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em; margin-top: 4px; }
+
+  .hero-badge {
+    position: absolute; right: 5%; bottom: 15%;
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem 2rem;
+    max-width: 260px;
+    animation: float 4s ease-in-out infinite;
+    display: none;
+  }
+  @media (min-width: 900px) { .hero-badge { display: block; } }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .badge-rating { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+  .badge-stars { color: var(--amber); font-size: 1rem; letter-spacing: 2px; }
+  .badge-text { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── MARQUEE STRIP ─── */
+  .marquee-strip {
+    background: var(--amber);
+    padding: 0.75rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 4rem;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1rem; letter-spacing: 0.1em;
+    color: var(--navy); display: flex; align-items: center; gap: 1rem;
+  }
+  .marquee-dot { width: 5px; height: 5px; background: var(--navy); border-radius: 50%; opacity: 0.4; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 7rem 5%; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.14em;
+    color: var(--amber); margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 0.95; letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--muted); font-weight: 300;
+    max-width: 520px; line-height: 1.75;
+  }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--navy-mid); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 4rem; }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--navy-mid);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--navy-light); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: var(--amber-glow);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 1.5rem;
+  }
+  .service-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.5rem; letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+  .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--amber); font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; margin-top: 1.25rem;
+    transition: gap 0.2s;
+  }
+  .service-card:hover .service-link { gap: 10px; }
+
+  /* ─── ABOUT / WHY US ─── */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  @media (max-width: 800px) { .about { grid-template-columns: 1fr; gap: 3rem; } }
+
+  .about-visual {
+    position: relative; aspect-ratio: 1 / 1.1;
+    background: var(--navy-light);
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .about-visual-inner {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(186,230,253,0.03) 0%, rgba(245,158,11,0.05) 100%);
+  }
+  .temp-display {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    background: rgba(10,15,30,0.8); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.25rem 2rem; text-align: center; white-space: nowrap;
+  }
+  .temp-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.5rem; letter-spacing: 0.05em;
+    color: var(--ice);
+  }
+  .temp-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; }
+
+  .wave-lines {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -55%);
+    width: 70%; opacity: 0.2;
+  }
+
+  .perks { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; }
+  .perk {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    background: var(--ice-dim);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+  .perk:hover { border-color: rgba(186,230,253,0.15); }
+  .perk-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: var(--ice-dim); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .perk-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 3px; }
+  .perk-desc { font-size: 0.85rem; color: var(--muted); }
+
+  /* ─── PROCESS ─── */
+  .process { background: var(--navy-mid); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; margin-top: 4rem;
+    position: relative;
+  }
+  .step {
+    position: relative; padding: 2rem 1.75rem;
+    background: var(--navy);
+    border: 1px solid var(--border); border-radius: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .step:hover { border-color: rgba(245,158,11,0.25); transform: translateY(-4px); }
+  .step-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem; color: rgba(245,158,11,0.15);
+    line-height: 1; margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .step-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {}
+  .testimonials-header { margin-bottom: 4rem; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: var(--navy-light);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+  .review-card:hover { border-color: rgba(245,158,11,0.2); }
+  .review-stars { color: var(--amber); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .review-text { font-size: 0.95rem; color: var(--muted); line-height: 1.75; font-style: italic; }
+  .review-author {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 1.5rem; padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .author-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .author-name { font-weight: 600; font-size: 0.9rem; }
+  .author-loc { font-size: 0.78rem; color: var(--muted); }
+
+  /* ─── CTA BANNER ─── */
+  .cta-banner {
+    margin: 0 5% 7rem;
+    background: linear-gradient(135deg, var(--amber) 0%, #d97706 100%);
+    border-radius: 20px; padding: 4rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 3rem; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; right: -4rem; top: -4rem;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cta-banner::after {
+    content: '';
+    position: absolute; right: 8rem; bottom: -5rem;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .cta-text { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.04em; color: var(--navy);
+    margin-bottom: 0.5rem; line-height: 1;
+  }
+  .cta-sub { font-size: 1rem; color: rgba(10,15,30,0.7); font-weight: 400; }
+  .cta-action { position: relative; z-index: 1; }
+  .btn-dark {
+    background: var(--navy); color: var(--white);
+    padding: 1rem 2.5rem; border-radius: 10px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-dark:hover { background: #0f172a; transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 4rem;
+  }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+  @media (max-width: 500px) { .footer-grid { grid-template-columns: 1fr; } }
+
+  .footer-brand p { font-size: 0.875rem; color: var(--muted); margin-top: 1rem; max-width: 280px; line-height: 1.7; }
+
+  .footer-contact {
+    margin-top: 1.5rem; display: flex; flex-direction: column; gap: 8px;
+  }
+  .footer-contact a {
+    color: var(--amber); font-size: 0.875rem; text-decoration: none;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .footer-contact a:hover { color: var(--amber-light); }
+
+  .footer-col h4 {
+    font-weight: 600; font-size: 0.875rem; letter-spacing: 0.05em;
+    margin-bottom: 1.25rem; color: var(--white);
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    padding-top: 2rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .footer-badges { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .badge {
+    background: var(--ice-dim); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 4px;
+    font-size: 0.72rem; letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">❄</div>
+    ArcticBreeze
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="tel:+18005551234" class="nav-cta">☎ Free Estimate</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Licensed & Insured · Serving All 50 States</div>
+    <h1>
+      Perfect<br>
+      <span class="accent">Climate,</span><br>
+      Year Round.
+    </h1>
+    <p class="hero-sub">
+      Expert heating, cooling, and air quality solutions for homes and businesses. Same-day service, honest pricing, and technicians you can trust.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+        Get a Free Quote
+      </a>
+      <a href="tel:+18005551234" class="btn-ghost">
+        ☎ (800) 555-1234
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">28K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Years in Business</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2hr</div>
+        <div class="stat-label">Avg Response Time</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="badge-rating">4.9 / 5.0</div>
+    <div class="badge-stars">★ ★ ★ ★ ★</div>
+    <div class="badge-text">Based on 4,200+ Google & Yelp reviews from verified customers</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">AC Installation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Furnace Repair <span class="marquee-dot"></span></span>
+    <span class="marquee-item">24/7 Emergency Service <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Duct Cleaning <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Smart Thermostats <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Heat Pump Systems <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Air Quality Testing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">AC Installation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Furnace Repair <span class="marquee-dot"></span></span>
+    <span class="marquee-item">24/7 Emergency Service <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Duct Cleaning <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Smart Thermostats <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Heat Pump Systems <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Air Quality Testing <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="services-header">
+    <div>
+      <p class="section-label">// What We Do</p>
+      <h2 class="section-title">Every Service<br>You Need</h2>
+    </div>
+    <p class="section-sub">From installation to emergency repairs, we handle every aspect of your home's climate system with precision and care.</p>
+  </div>
+
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-icon">❄️</div>
+      <div class="service-title">Air Conditioning</div>
+      <p class="service-desc">Installation, repair, and maintenance for all AC brands and models. Central air, ductless mini-splits, window units.</p>
+      <a href="#" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔥</div>
+      <div class="service-title">Heating Systems</div>
+      <p class="service-desc">Furnaces, boilers, heat pumps, and radiant heating. We keep you warm when temperatures drop below zero.</p>
+      <a href="#" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💨</div>
+      <div class="service-title">Indoor Air Quality</div>
+      <p class="service-desc">Air purifiers, humidifiers, UV systems, and duct cleaning to ensure the air your family breathes is truly clean.</p>
+      <a href="#" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛠</div>
+      <div class="service-title">Maintenance Plans</div>
+      <p class="service-desc">Annual tune-ups, priority scheduling, and discounts on parts. Keep your system running at peak efficiency year-round.</p>
+      <a href="#" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-title">Emergency Repairs</div>
+      <p class="service-desc">24/7/365 emergency response. Our fleet of fully stocked vans means most repairs are completed on the first visit.</p>
+      <a href="#" class="service-link">Learn more →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <div class="service-title">Smart Home Integration</div>
+      <p class="service-desc">Nest, Ecobee, and custom smart thermostat installs. Control your comfort from anywhere with a tap.</p>
+      <a href="#" class="service-link">Learn more →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / WHY US -->
+<section id="about">
+  <div class="about">
+    <div class="about-visual">
+      <div class="about-visual-inner"></div>
+      <svg class="wave-lines" viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 100 Q75 50 150 100 T300 100" stroke="#bae6fd" stroke-width="2" fill="none"/>
+        <path d="M0 120 Q75 70 150 120 T300 120" stroke="#bae6fd" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M0 80 Q75 30 150 80 T300 80" stroke="#bae6fd" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M0 140 Q75 90 150 140 T300 140" stroke="#bae6fd" stroke-width="1" fill="none" opacity="0.3"/>
+        <path d="M0 60 Q75 10 150 60 T300 60" stroke="#bae6fd" stroke-width="1" fill="none" opacity="0.3"/>
+      </svg>
+      <div class="temp-display">
+        <div class="temp-num">72°F</div>
+        <div class="temp-label">Perfect Indoor Comfort</div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-label">// Why ArcticBreeze</p>
+      <h2 class="section-title">We Don't Just<br>Fix Hvac. We<br>Own the Result.</h2>
+      <p class="section-sub">Our technicians are NATE-certified, background-checked, and trained on the latest systems — so you get a solution that lasts.</p>
+
+      <div class="perks">
+        <div class="perk">
+          <div class="perk-icon">🏅</div>
+          <div>
+            <div class="perk-title">NATE-Certified Technicians</div>
+            <p class="perk-desc">Every tech holds North American Technician Excellence certification — the gold standard in HVAC expertise.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">💰</div>
+          <div>
+            <div class="perk-title">Upfront, Flat-Rate Pricing</div>
+            <p class="perk-desc">You approve the price before we start. No hidden fees, no surprise charges when the job is done.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🔒</div>
+          <div>
+            <div class="perk-title">100% Satisfaction Guarantee</div>
+            <p class="perk-desc">If you're not completely happy, we come back and make it right — at no cost to you. Every time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <p class="section-label">// How It Works</p>
+  <h2 class="section-title">Simple as 1-2-3</h2>
+
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Call or Book Online</div>
+      <p class="step-desc">Reach us 24/7 by phone or schedule in minutes through our website. We'll confirm your appointment immediately.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Diagnosis & Quote</div>
+      <p class="step-desc">Our technician inspects your system, explains exactly what's needed, and provides a firm written quote before touching anything.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Fast, Clean Work</div>
+      <p class="step-desc">We complete the job efficiently, clean up completely, and walk you through what was done before we leave.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Follow-Up & Support</div>
+      <p class="step-desc">We check in after every job and stay available if anything comes up. Our relationship doesn't end at the door.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="testimonials">
+  <div class="testimonials-header">
+    <p class="section-label">// Customer Stories</p>
+    <h2 class="section-title">Real People.<br>Real Results.</h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"AC went out on a Friday night in August. ArcticBreeze had a technician at my door by 9 AM Saturday with the part already in hand. Absolute lifesavers."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:#1e3a5f; color:#7ec8f4;">JM</div>
+        <div>
+          <div class="author-name">James M.</div>
+          <div class="author-loc">Phoenix, AZ</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"They installed a new heat pump for our whole house in one day. The team was professional, respectful of our home, and the price was exactly what they quoted."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:#1e3a2e; color:#6fcf97;">SR</div>
+        <div>
+          <div class="author-name">Sandra R.</div>
+          <div class="author-loc">Denver, CO</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We've been on their maintenance plan for 3 years. Our energy bills dropped 22% and we haven't had a single breakdown. Best investment in our home."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:#3a1e3a; color:#d4a0f4;">KP</div>
+        <div>
+          <div class="author-name">Kevin & Paula T.</div>
+          <div class="author-loc">Atlanta, GA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div id="contact" class="cta-banner">
+  <div class="cta-text">
+    <div class="cta-title">Ready for Year-Round<br>Comfort?</div>
+    <p class="cta-sub">Get your free, no-obligation estimate today — most appointments available within 24 hours.</p>
+  </div>
+  <div class="cta-action">
+    <a href="tel:+18005551234" class="btn-dark">
+      ☎ Call (800) 555-1234
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">❄</div>
+        ArcticBreeze HVAC
+      </div>
+      <p>Expert climate solutions for homes and businesses across the United States. Licensed, insured, and proud to be your neighbors.</p>
+      <div class="footer-contact">
+        <a href="tel:+18005551234">☎ (800) 555-1234</a>
+        <a href="mailto:service@arcticbreezeHVAC.com">✉ service@arcticbreeze.com</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#">Air Conditioning</a></li>
+        <li><a href="#">Heating</a></li>
+        <li><a href="#">Air Quality</a></li>
+        <li><a href="#">Maintenance Plans</a></li>
+        <li><a href="#">Emergency Repair</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Service Areas</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Book Service</a></li>
+        <li><a href="#">Financing Options</a></li>
+        <li><a href="#">Warranty Info</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2025 ArcticBreeze HVAC, Inc. All rights reserved.</div>
+    <div class="footer-badges">
+      <span class="badge">NATE CERTIFIED</span>
+      <span class="badge">ENERGY STAR PARTNER</span>
+      <span class="badge">BBB ACCREDITED</span>
+      <span class="badge">EPA SECTION 608</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
